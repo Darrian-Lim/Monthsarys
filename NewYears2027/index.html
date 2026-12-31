@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#060a16">
+  <meta name="description" content="A Year Begins With You — a little midnight film for Karis. 31 December 2026 → 1 January 2027.">
+  <title>A Year Begins With You — 2026 → 2027</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23080d1b%22/%3E%3Cpath d=%22M32 10l3.4 14.2L50 28l-14.6 3.8L32 46l-3.4-14.2L14 28l14.6-3.8z%22 fill=%22%23e9cf98%22/%3E%3C/svg%3E">
+  <script>/* preload the title font when hosted (skipped when opened as a file, where browsers refuse font preloads) */
+    if (/^https?:$/.test(location.protocol)) ["normal", "italic"].forEach(function (s) { var l = document.createElement("link"); l.rel = "preload"; l.as = "font"; l.type = "font/woff2"; l.crossOrigin = "anonymous"; l.href = "assets/fonts/bodoni-moda-latin-standard-" + s + ".woff2"; document.head.appendChild(l); });</script>
+  <link rel="stylesheet" href="css/film.css">
+</head>
+<body class="is-booting">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="letterbox" aria-hidden="true"><i></i><i></i></div>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <p class="wordmark" aria-hidden="true">A Year Begins <i>With You</i></p>
+    <button class="sound" id="soundBtn" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+      <span class="sound-label">Sound <b>off</b></span>
+    </button>
+  </header>
+
+  <nav class="reel" id="reel" aria-label="Chapters"></nav>
+
+  <div class="titlecard" id="titlecard" aria-hidden="true">
+    <span class="tc-num"></span>
+    <span class="tc-title"></span>
+    <i class="tc-line"></i>
+  </div>
+
+  <main id="film">
+
+    <!-- =============================== 01 · THE INVITATION -->
+    <section class="scene scene--invitation" id="scene-invitation" aria-labelledby="inv-h">
+      <div class="scene-inner">
+        <div class="inv-intro" data-r>
+          <p class="eyebrow">A private screening</p>
+          <h1 class="inv-h" id="inv-h">You’re invited<span class="sr-only"> — A Year Begins With You</span></h1>
+        </div>
+
+        <div class="ticket-wrap" data-r style="--d:.25s">
+          <div class="ticket" id="ticket">
+            <div class="ticket-main">
+              <div class="t-top"><span>Admit two</span><span>Nº 2027</span></div>
+              <p class="t-pre">Requesting the pleasure of your company at</p>
+              <p class="t-title foil">A Year Begins<br><em>With You</em></p>
+              <div class="t-meta">
+                <span><small>Date</small>31.12.2026</span>
+                <span><small>Curtain</small>23:59</span>
+                <span><small>Venue</small><b data-c="ticket.venue"></b></span>
+              </div>
+              <p class="t-star">Starring <em data-c="her"></em></p>
+              <span class="t-guilloche" aria-hidden="true"></span>
+            </div>
+            <div class="ticket-perf" id="perf" aria-hidden="true"></div>
+            <div class="ticket-stub" id="stub">
+              <span class="stub-v" aria-hidden="true">Admit two</span>
+              <button class="seal" id="sealBtn" type="button" aria-describedby="sealHint">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="seal-track" cx="50" cy="50" r="46"/><circle class="seal-prog" id="sealProg" cx="50" cy="50" r="46"/></svg>
+                <span class="seal-k" aria-hidden="true">K</span>
+                <span class="sr-only">Tear the ticket and begin</span>
+              </button>
+              <span class="stub-seat" data-c="ticket.seats"></span>
+            </div>
+          </div>
+        </div>
+        <p class="inv-hint" id="sealHint" data-r style="--d:.55s"><span class="hint-dot"></span> Press &amp; hold the seal to tear your ticket</p>
+
+        <!-- opening titles (after the ticket is torn) -->
+        <div class="opening" id="opening" aria-live="polite">
+          <p class="op-line" id="opPresents" data-c="opening.presents"></p>
+          <p class="op-line op-line--script" id="opSubtitle" data-c="opening.subtitle"></p>
+          <div class="op-lockup" id="opLockup">
+            <h2 class="op-title"><span class="op-w">A</span> <span class="op-w">Year</span> <span class="op-w">Begins</span><br><em class="op-w foil">With You.</em></h2>
+            <p class="op-date"><span>31 December 2026</span><i class="op-arrow" aria-hidden="true"></i><span>1 January 2027</span></p>
+          </div>
+          <div class="op-actions" id="opActions">
+            <button class="btn btn--gold" type="button" data-next>Begin the film <span aria-hidden="true">→</span></button>
+            <p class="small-note">Sound is optional — the switch is in the top corner.</p>
+          </div>
+          <button class="skip" id="opSkip" type="button">Skip titles</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================== 02 · THE YEAR THAT WAS -->
+    <section class="scene scene--memories" id="scene-memories" aria-labelledby="mem-h">
+      <div class="scene-inner">
+        <header class="scene-head" data-r>
+          <p class="eyebrow">Chapter 02 · Looking back</p>
+          <h2 id="mem-h">The Year That <em>Was.</em></h2>
+          <p class="lead">Before we step into another year, a handful of the moments, big and small, that made this one ours. Pick one up — and turn it over.</p>
+        </header>
+        <div class="strip-wrap" data-r style="--d:.3s">
+          <ol class="strip" id="strip" tabindex="0" aria-label="2026, photograph by photograph"></ol>
+        </div>
+        <div class="scene-foot" data-r style="--d:.55s">
+          <p class="small-note strip-hint"><span class="drag-ico" aria-hidden="true"></span> Drag through 2026 · tap a photograph to hold it</p>
+          <button class="btn btn--ghost" type="button" data-next>Look up <span aria-hidden="true">↑</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================== 03 · OUR LITTLE UNIVERSE -->
+    <section class="scene scene--universe" id="scene-universe" aria-labelledby="uni-h">
+      <div class="uni-sky" id="uniSky">
+        <canvas id="uniCanvas" aria-hidden="true"></canvas>
+        <div class="uni-stars" id="uniStars"></div>
+        <div class="star-note" id="starNote" role="status" aria-live="polite" hidden>
+          <span class="sn-num"></span>
+          <span class="sn-title"></span>
+          <span class="sn-msg"></span>
+        </div>
+        <div class="uni-complete" id="uniComplete" aria-live="polite">
+          <p class="eyebrow" data-c="constellation.eyebrow"></p>
+          <p class="uc-name" data-c="constellation.name"></p>
+          <p class="uc-line" data-c="constellation.line"></p>
+        </div>
+      </div>
+      <div class="scene-inner scene-inner--overlay">
+        <header class="scene-head scene-head--left" data-r>
+          <p class="eyebrow">Chapter 03 · The little things</p>
+          <h2 id="uni-h">Our Little <em>Universe.</em></h2>
+          <p class="lead">Somewhere up here are seven stars that are only ours. Move closer — they glow when you’re near. Touch one to wake it.</p>
+        </header>
+        <div class="uni-foot" data-r style="--d:.4s">
+          <div class="uni-count" id="uniCount" aria-live="polite"><span class="uc-dots" id="ucDots" aria-hidden="true"></span><span class="uc-text" id="ucText">0 of 7 stars</span></div>
+          <button class="btn btn--ghost" id="uniNext" type="button" data-next>Wait for midnight <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================== 04 · BEFORE THE CLOCK TURNS -->
+    <section class="scene scene--countdown" id="scene-countdown" aria-labelledby="cd-h">
+      <div class="cd-numeral" id="cdNumeral" aria-hidden="true">10</div>
+      <div class="scene-inner">
+        <header class="scene-head" data-r>
+          <p class="eyebrow">Chapter 04 · One last moment</p>
+          <h2 id="cd-h">Before the Clock <em>Turns.</em></h2>
+          <p class="lead cd-prompt" data-c="countdown.prompt"></p>
+        </header>
+        <div class="clock-wrap" data-r style="--d:.25s">
+          <div class="clock" id="clock">
+            <svg viewBox="0 0 400 400" aria-hidden="true">
+              <defs>
+                <radialGradient id="faceG" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#1b2a4a"/><stop offset=".7" stop-color="#0d1529"/><stop offset="1" stop-color="#070b17"/></radialGradient>
+                <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1cf"/><stop offset=".45" stop-color="#e2bf7d"/><stop offset="1" stop-color="#9b7442"/></linearGradient>
+                <filter id="handGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <circle cx="200" cy="200" r="196" fill="none" stroke="url(#goldG)" stroke-width="1.2" opacity=".85"/>
+              <circle cx="200" cy="200" r="188" fill="url(#faceG)" stroke="rgba(226,191,125,.35)" stroke-width="1"/>
+              <circle class="clock-arc" id="clockArc" cx="200" cy="200" r="192" transform="rotate(-90 200 200)"/>
+              <g id="ticks"></g>
+              <g class="numerals" font-family="Bodoni Moda, Bodoni, Georgia, serif">
+                <text x="200" y="66" text-anchor="middle">XII</text>
+                <text x="338" y="211" text-anchor="middle">III</text>
+                <text x="200" y="350" text-anchor="middle">VI</text>
+                <text x="62" y="211" text-anchor="middle">IX</text>
+              </g>
+              <text class="clock-year" x="200" y="140" text-anchor="middle" id="clockYear">2026</text>
+              <text class="clock-sub" x="200" y="272" text-anchor="middle">A year to remember</text>
+              <g filter="url(#handGlow)">
+                <g id="hHour"><path d="M200 214 L196.5 200 L200 112 L203.5 200 Z" fill="url(#goldG)"/></g>
+                <g id="hMin"><path d="M200 220 L198 200 L200 62 L202 200 Z" fill="url(#goldG)"/></g>
+                <g id="hSec"><line x1="200" y1="232" x2="200" y2="48" stroke="#fff0cc" stroke-width="1.1"/><circle cx="200" cy="232" r="4" fill="#fff0cc"/></g>
+              </g>
+              <circle cx="200" cy="200" r="6.5" fill="url(#goldG)"/><circle cx="200" cy="200" r="2.2" fill="#0b1224"/>
+            </svg>
+            <span class="clock-bloom" aria-hidden="true"></span>
+          </div>
+          <p class="digital" id="digital" aria-live="off">23:59:50</p>
+        </div>
+        <div class="scene-foot cd-foot" data-r style="--d:.5s">
+          <button class="btn btn--gold" id="cdStart" type="button">Start the countdown <span aria-hidden="true">✦</span></button>
+          <p class="small-note" id="cdNote">Ten seconds. It works whenever you open this.</p>
+        </div>
+        <p class="sr-only" id="cdLive" aria-live="assertive"></p>
+      </div>
+    </section>
+
+    <!-- =============================== 05 · 00:00 -->
+    <section class="scene scene--midnight" id="scene-midnight" aria-labelledby="mid-h">
+      <canvas id="fireworks" aria-hidden="true"></canvas>
+      <div class="mid-glow" aria-hidden="true"></div>
+      <div class="scene-inner">
+        <div class="mid-copy">
+          <p class="eyebrow mid-eyebrow" id="midEyebrow">00:00 · 1 January 2027</p>
+          <h2 class="year" id="year" data-text="2027"><span class="sr-only">Happy New Year — </span>2027</h2>
+          <p class="mid-greet" id="midGreet" data-c="midnight.greeting"></p>
+          <p class="mid-sub" id="midSub" data-c="midnight.subline"></p>
+          <p class="mid-msg" id="midMsg"></p>
+          <div class="mid-actions" id="midActions">
+            <button class="btn btn--ghost" id="fwAgain" type="button">Light up the sky <span aria-hidden="true">✦</span></button>
+            <button class="btn btn--gold" type="button" data-next>Turn the page <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <p class="mid-tap small-note" id="midTap">Tap anywhere in the sky</p>
+      </div>
+    </section>
+
+    <!-- =============================== 06 · FOR EVERY YEAR AFTER -->
+    <section class="scene scene--letter" id="scene-letter" aria-labelledby="let-h">
+      <div class="scene-inner">
+        <header class="scene-head" data-r>
+          <p class="eyebrow">Chapter 06 · The first page of 2027</p>
+          <h2 id="let-h">For Every Year <em>After.</em></h2>
+        </header>
+        <div class="letter-stage" id="letterStage" data-r style="--d:.3s">
+          <article class="paper" id="paper" aria-label="A letter for Karis">
+            <p class="paper-date" data-c="letter.date"></p>
+            <p class="paper-salute" data-c="letter.salutation"></p>
+            <div class="paper-body" id="paperBody"></div>
+            <div class="paper-ps">
+              <p class="ps-title" data-c="letter.wishesTitle"></p>
+              <ol class="ps-list" id="psList"></ol>
+            </div>
+            <p class="paper-signoff" data-c="letter.signoff"></p>
+            <p class="paper-sign" data-c="letter.signature"></p>
+          </article>
+        </div>
+        <p class="small-note unfold-hint" id="unfoldHint">Tap the letter to unfold it</p>
+        <div class="scene-foot letter-foot" id="letterFoot">
+          <button class="btn btn--gold" type="button" data-next>Roll the credits <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================== EPILOGUE · CREDITS -->
+    <section class="scene scene--credits" id="scene-credits" aria-labelledby="fin-h">
+      <div class="credits-view" id="creditsView">
+        <div class="credits-roll" id="creditsRoll">
+          <p class="cr-title">A Year Begins <em>With You</em></p>
+          <dl class="cr-list" id="crList"></dl>
+        </div>
+      </div>
+      <button class="skip" id="crSkip" type="button">Skip credits</button>
+      <div class="finale" id="finale">
+        <p class="eyebrow">Fin.</p>
+        <h2 id="fin-h" data-c="finale"></h2>
+        <p class="finale-date">2026 <i aria-hidden="true"></i> 2027 <i aria-hidden="true"></i> ∞</p>
+        <div class="finale-actions">
+          <button class="btn btn--gold" id="replayMidnight" type="button">Relive midnight <span aria-hidden="true">↺</span></button>
+          <button class="btn btn--ghost" id="replayAll" type="button">Watch again from the start</button>
+          <button class="btn btn--text" id="rereadLetter" type="button">Read the letter again</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- memory viewer -->
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vTitle" hidden>
+    <div class="viewer-backdrop" data-close></div>
+    <div class="viewer-body">
+      <div class="vcard" id="vcard">
+        <div class="vcard-inner" id="vcardInner">
+          <div class="vface vfront">
+            <div class="vphoto" id="vPhoto"></div>
+            <p class="vcaption" id="vCaption"></p>
+          </div>
+          <div class="vface vback">
+            <div class="vback-stamp"><span id="vDate"></span><span id="vPlace"></span></div>
+            <h3 class="vback-title" id="vTitle"></h3>
+            <p class="vback-note" id="vNote"></p>
+            <span class="vback-num" id="vNum"></span>
+          </div>
+        </div>
+      </div>
+      <div class="viewer-ctrl">
+        <button class="vbtn" id="vPrev" type="button" aria-label="Previous photograph">‹</button>
+        <button class="btn btn--ghost vflip" id="vFlip" type="button">Turn it over <span aria-hidden="true">↻</span></button>
+        <button class="vbtn" id="vNext" type="button" aria-label="Next photograph">›</button>
+      </div>
+      <button class="vclose" id="vClose" type="button" aria-label="Put the photograph back" data-close>×</button>
+    </div>
+  </div>
+
+  <button class="draft" id="draft" type="button" hidden></button>
+  <p class="sr-only" id="announcer" aria-live="polite"></p>
+
+  <noscript><div class="noscript">This little film needs JavaScript turned on to play. ✦</div></noscript>
+
+  <script src="js/content.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/sky.js"></script>
+  <script src="js/constellation.js"></script>
+  <script src="js/fireworks.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
